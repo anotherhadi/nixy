@@ -13,10 +13,10 @@ in {
       ({pkgs, ...}: let
         package = pkgs.stdenv.mkDerivation rec {
           pname = "kimi-code";
-          version = "2.4.1";
+          version = "2.8.1";
           src = pkgs.fetchurl {
             url = "https://code.kimi.ai/kimi-code/binaries/${version}/kimi-code-linux-x64.tar.gz";
-            hash = "sha256-9KIl+4r+A5QVHnIbw82U1x4xT76n91kARTVW2n2HON4=";
+            hash = "sha256-XW/CL8SbTEoc/I1h4/565kokdjbepzeWAphA4cu379s=";
           };
           sourceRoot = ".";
           nativeBuildInputs = [pkgs.autoPatchelfHook];
@@ -75,8 +75,13 @@ in {
           export KIMI_SANDBOX_DIR
           exec ${sandboxed}/bin/kimi "$@"
         '';
+
+        kimi-unsafe = pkgs.writeShellScriptBin "kimi-unsafe" ''
+          export KIMI_CODE_NO_AUTO_UPDATE=1 KIMI_DISABLE_TELEMETRY=1
+          exec ${package}/bin/kimi "$@"
+        '';
       in {
-        packages = [kimi];
+        packages = [kimi kimi-unsafe];
 
         persist.directories = [".kimi-code"];
       })
