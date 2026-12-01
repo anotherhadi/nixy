@@ -40,7 +40,6 @@
   dig
   nmap
   samba
-  hydra
 
   # Reverse
   binsider # Analyzer of executables using a terminal user interface

@@ -8,9 +8,9 @@
       src = inputs.nixpak;
       postPatch = ''
         substituteInPlace launcher/bubblewrap.go --replace-fail \
-          'cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}' \
-          'cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-        if _, err := unix.IoctlGetTermios(0, unix.TCGETS); err == nil {
+          'cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: !conf.SharePgid}' \
+          'cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: !conf.SharePgid}
+        if _, err := unix.IoctlGetTermios(0, unix.TCGETS); err == nil && !conf.SharePgid {
           cmd.SysProcAttr.Foreground = true
           cmd.SysProcAttr.Ctty = 0
         }'
