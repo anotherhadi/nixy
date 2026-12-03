@@ -44,6 +44,9 @@ in {
                 (home "/.local/share/go") # GOPATH (module cache)
               ];
               bind.ro = [
+                (home "/Cyber/tools")
+                (home "/Cyber/wordlists")
+                (home "/Cyber/_skills")
                 (home "/.config/git")
                 (home "/.local/share/spilltea/ca/mitmproxy-ca-cert.pem") # Proxy CA (public cert only, not the key), for the bugbounty .envrc
                 "/bin" # /bin/sh, hardcoded by kimi's shell tool

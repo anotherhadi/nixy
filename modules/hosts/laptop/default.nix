@@ -42,7 +42,6 @@
       tui # shell, git, nvim, cybersecurity...
       git-signing # CHANGEME: Change the key or remove this line
       steam
-      ollama
 
       # Host-specific
       ./_disko.nix

@@ -15,6 +15,8 @@
   pkgs.unstable.cdncheck
   pkgs.unstable.naabu
   pkgs.unstable.alterx
+  pkgs.unstable.interactsh
+  pkgs.unstable.dalfox
   pkgs.unstable.nuclei
   pkgs.unstable.vulnx
   massdns
@@ -50,4 +52,7 @@
   zizmor # CI/CD Pipelines
   trufflehog # Look for secrets
   pkgs.nur.repos.anotherhadi.default-creds-tui
+  qsreplace # Replace query strings
+  anewer
+  (writeShellScriptBin "anew" ''exec ${anewer}/bin/anewer "$@"'')
 ])

@@ -1,4 +1,4 @@
-# Opencode with local Ollama models
+# Opencode
 {
   aspects,
   config,
@@ -68,7 +68,7 @@ in {
       ({pkgs, ...}: let
         json = (pkgs.formats.json {}).generate;
 
-        # Sandboxed: network (Ollama), but only sees the project it is started in
+        # Sandboxed: network, but only sees the project it is started in
         # and its own state. Secrets are hidden.
         sandboxed = (mkSandbox pkgs).wrap {
           package = pkgs.unstable.opencode;
@@ -79,6 +79,9 @@ in {
               network = true;
               bind.rw = [
                 (sloth.env "OPENCODE_SANDBOX_DIR") # Set by the wrapper below
+                # Private copy of the config (opencode writes service.json there): the real
+                # ~/.config/opencode stays out of reach of the sandbox. Refreshed by the wrapper.
+                [(home "/.local/state/opencode/config") (home "/.config/opencode")]
                 (home "/.local/share/opencode") # Sessions, auth.json
                 (home "/.local/state/opencode")
                 (home "/.cache/opencode")
@@ -86,7 +89,9 @@ in {
                 (home "/.local/share/go") # GOPATH (module cache)
               ];
               bind.ro = [
-                (home "/.config/opencode") # Generated below
+                (home "/Cyber/tools")
+                (home "/Cyber/wordlists")
+                (home "/Cyber/_skills")
                 (home "/.config/git")
                 "/nix/var/nix/daemon-socket" # nix build/eval through the daemon (user isn't trusted)
               ];
@@ -94,7 +99,6 @@ in {
               env = {
                 TMPDIR = "/tmp";
                 NIX_REMOTE = "daemon";
-                OPENCODE_DISABLE_MODELS_FETCH = "1"; # No models.dev, the Ollama models are listed below
               };
             };
           };
@@ -102,6 +106,12 @@ in {
 
         opencode = pkgs.writeShellScriptBin "opencode" ''
           mkdir -p "$HOME/.local/share/opencode" "$HOME/.local/state/opencode" "$HOME/.cache/opencode"
+
+          # Fresh copy of the generated config (hjem symlinks can't be bind-mounted over)
+          cfg="$HOME/.local/state/opencode/config"
+          rm -rf "$cfg"
+          mkdir -p "$cfg"
+          cp -rL --no-preserve=mode "$HOME/.config/opencode/." "$cfg/"
 
           # Project = enclosing git repo (so .git is visible from a subdir), else the current dir
           OPENCODE_SANDBOX_DIR=$(${pkgs.git}/bin/git rev-parse --show-toplevel 2>/dev/null || pwd -P)
@@ -125,17 +135,6 @@ in {
           generator = json "opencode.json";
           value = {
             "$schema" = "https://opencode.ai/config.json";
-            provider.ollama = {
-              npm = "@ai-sdk/openai-compatible";
-              name = "Ollama (local)";
-              options.baseURL = "http://localhost:11434/v1";
-              models = {
-                "qwen3.5:35b-a3b".name = "Qwen3.5 35B-A3B";
-                "huihui_ai/qwen3.5-abliterated:35b-a3b".name = "Qwen3.5 35B-A3B (abliterated)";
-                "qwen3.5:9b".name = "Qwen3.5 9B (fast)";
-              };
-            };
-            model = "ollama/qwen3.5:35b-a3b";
             share = "disabled";
             autoupdate = false;
           };

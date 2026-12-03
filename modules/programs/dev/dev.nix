@@ -9,6 +9,7 @@
           (with pkgs.unstable; [
             bun
             nodejs
+            gum
           ])
           ++ (with pkgs; [
             go
