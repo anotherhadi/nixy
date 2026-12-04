@@ -2,7 +2,7 @@
 {
   flake.modules.nixos.desktop.hjem.extraModules = [
     ({pkgs, ...}: {
-      packages = [pkgs.kanshi];
+      packages = [pkgs.kanshi pkgs.wl-mirror];
 
       sway.config = ''
         exec_always ${pkgs.kanshi}/bin/kanshictl reload
