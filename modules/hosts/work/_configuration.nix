@@ -32,22 +32,19 @@
   # USB devices allowed on this machine (modules/system/usbguard.nix)
   services.usbguard = {
     rules = ''
-      allow id 1d6b:0002 name "xHCI Host Controller"
-      allow id 0951:1666 name "DataTraveler 3.0"
-      allow id 1d6b:0003 name "xHCI Host Controller"
-      allow id 0461:574a name "HP 125 USB Optical Mouse"
-      allow id 0461:554a name "HP 125 Wired Keyboard"
-      allow id 1f75:0903 name "USB DISK"
-      allow id 17ef:30b7 name "USB2.0 Hub             "
-      allow id 17ef:30bb name "ThinkPad Thunderbolt 4 Dock USB Audio"
-      allow id 17ef:30b4 name "ThinkPad Thunderbolt 4 Dock MCU Contoller"
-      allow id 17ef:30ba name "V1003"
-      allow id 8087:0b40 name "USB3.0 Hub"
-      allow id 17ef:30b5 name "40B1"
-      allow id 17ef:30b6 name "USB3.1 Hub             "
-      allow id 17ef:30b9 name "USB2.0 Hub             "
-      allow id 0bda:8153 name "USB 10/100/1000 LAN"
-      allow id 17ef:30b8 name "USB3.1 Hub             "
+      allow id 8087:0b40 hash "DUBZOlz8w3hA6Z3XcyG1XyGcKn/1zRj640NOV9KO1W8=" name "USB3.0 Hub"
+      allow id 17ef:30ba hash "zgRuBkoOVD6C344a7PjQ3uuHeE3wzslavAxqm8ENJRI=" name "V1003"
+      allow id 17ef:30b6 hash "tKvk0SdzChVoyHrsu5m+E2+s13OUapE2ZNuD7wEBQLU=" name "USB3.1 Hub             "
+      allow id 17ef:30b4 hash "wTivi5KX0d/LhwUniGXUNMNso8l9DjAOCYdgVEz9neQ=" name "ThinkPad Thunderbolt 4 Dock MCU Contoller"
+      allow id 17ef:30b5 hash "lyjrzsUncFFvs5HhL5cTrapEeIeSQaMkeNlT0xg77AI=" name "40B1"
+      allow id 31e3:1322 hash "hp6rsCH8Tcol8aUuwgisHSiBLN9zmc0tutgjWgCwd6Y=" name "Wooting 60HE+"
+      allow id 17ef:30b7 hash "1iWU6E29bI6jNWGPBwznsns0AHykTzp8+9HVGbdoh7I=" name "USB2.0 Hub             "
+      allow id 17ef:30b8 hash "68dErHOZ+4Ih+JrGHhh/GrPc96qB9datruH/kEoYw0w=" name "USB3.1 Hub             "
+      allow id 17ef:30b9 hash "RGu7QEBL9apa5iULyuu1zTFnjtB+/EruGxUz041EeHw=" name "USB2.0 Hub             "
+      allow id 0bda:8153 hash "ujM6o8/q5e+WgJ6qtTY1cNtCBlGfJrL5fdwbkmLsL2c=" name "USB 10/100/1000 LAN"
+      allow id 17ef:30bb hash "ou3vbptyzD+cLeIXpyiQHz8KQ5t5oY9FLGOwGapZMz4=" name "ThinkPad Thunderbolt 4 Dock USB Audio"
+      allow id 0461:554a hash "W4oTIFHkUliQe6PJjuFSoTp1wDGlVp/TI/CiqxfIg14=" name "HP 125 Wired Keyboard"
+      allow id 0461:574a hash "XtcP0TdW6M1Xo39yJIinOQh7Gn3yeb9x8DIIN7ehdPU=" name "HP 125 USB Optical Mouse"
     '';
   };
 
