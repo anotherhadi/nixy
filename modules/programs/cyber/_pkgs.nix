@@ -52,6 +52,7 @@
   zizmor # CI/CD Pipelines
   trufflehog # Look for secrets
   pkgs.nur.repos.anotherhadi.default-creds-tui
+  pkgs.nur.repos.anotherhadi.cvss-tui
   qsreplace # Replace query strings
   anewer
   (writeShellScriptBin "anew" ''exec ${anewer}/bin/anewer "$@"'')
