@@ -28,7 +28,6 @@
         "udev.log_priority=3"
       ];
       consoleLogLevel = 0;
-      initrd.verbose = false;
     };
 
     # To avoid systemd services hanging on shutdown

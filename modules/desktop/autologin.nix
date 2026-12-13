@@ -11,12 +11,8 @@
       user = config.nixy.username;
     };
 
-    # Needed so the LUKS passphrase entered at boot is cached in the kernel
-    # keyring, where pam_fde_boot_pw can retrieve it
-    boot.initrd.systemd.enable = true;
-
     security.pam.services.greetd.rules.session.fde_boot_pw = {
-      order = 12550; # kwallet=12500, gnome_keyring=12600: must run in between
+      order = 10000;
       control = "optional";
       modulePath = "${pkgs.pam_fde_boot_pw}/lib/security/pam_fde_boot_pw.so";
       args = ["inject_for=gkr"];

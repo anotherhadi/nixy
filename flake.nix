@@ -5,7 +5,7 @@
   '';
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -62,6 +62,10 @@
     };
     default-creds = {
       url = "github:anotherhadi/default-creds";
+      flake = false;
+    };
+    ywh-to-md-bookmarklet = {
+      url = "github:anotherhadi/ywh-to-md-bookmarklet";
       flake = false;
     };
     tldr-pages-src = {

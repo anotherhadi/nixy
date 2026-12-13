@@ -58,6 +58,7 @@ in {
     idfm
     pkgs.home-assistant-custom-components.spook
     pkgs.home-assistant-custom-components.frigate
+    pkgs.home-assistant-custom-components.uix # successor of card-mod
   ];
   customLovelaceModules = [
     atomic-calendar-revive
@@ -65,6 +66,5 @@ in {
     pkgs.home-assistant-custom-lovelace-modules.bubble-card
     pkgs.home-assistant-custom-lovelace-modules.auto-entities
     pkgs.home-assistant-custom-lovelace-modules.mushroom
-    pkgs.home-assistant-custom-lovelace-modules.card-mod
   ];
 }

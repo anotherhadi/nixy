@@ -117,7 +117,6 @@ in {
                 HTTP_ADDR = "0.0.0.0";
                 HTTP_PORT = 3002;
                 ROOT_URL = "https://git.${domain}/";
-                DOMAIN = "git.${domain}";
                 LANDING_PAGE = "/anotherhadi";
               };
               service = {

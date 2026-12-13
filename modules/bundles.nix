@@ -79,11 +79,11 @@
       desktop
       helium
       signal
-      obsidian
+      # obsidian
       ticktick
       imv
-      vlc
-      pinta
+      vlc # TODO: fix vlc
+      # pinta
       onlyoffice
       filen
     ];

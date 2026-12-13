@@ -43,7 +43,6 @@ in {
 
     services.home-assistant = {
       enable = true;
-      openFirewall = true;
       configWritable = true;
       extraComponents = [
         "default_config"
@@ -76,8 +75,6 @@ in {
         script = "!include scripts.yaml";
         frontend = {
           themes = nixyTheme;
-          # Load card-mod early so it can style every card
-          extra_module_url = ["/local/nixos-lovelace-modules/card-mod.js"];
         };
         # Timestamp of the last motion detection (trigger-based, survives restarts)
         template =
@@ -210,7 +207,7 @@ in {
     networking.firewall.allowedTCPPorts = [1400];
 
     nixy.server.proxies = {
-      hass = "http://localhost:${toString config.services.home-assistant.config.http.server_port}";
+      hass = "http://localhost:8123";
     };
   };
 }

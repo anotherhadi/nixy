@@ -97,7 +97,7 @@
       # Bookmark bar content is declarative; the checksum is recomputed by the browser
       if [ -f "$BOOKMARKS" ]; then
         tmp=$(mktemp)
-        ${lib.getExe pkgs.unstable.jq} --argjson bar '${barJson}' \
+        ${lib.getExe pkgs.unstable.jq} --argjson bar ${lib.escapeShellArg barJson} \
           'del(.checksum) | .roots.bookmark_bar.children = $bar' \
           "$BOOKMARKS" > "$tmp" && mv "$tmp" "$BOOKMARKS"
       fi
@@ -106,7 +106,7 @@
 
       mkdir -p "$THEME_DIR"
       rm -f "$THEME_DIR/Cached Theme.pak"
-      printf '%s' '${themeManifest}' > "$THEME_DIR/manifest.json"
+      printf '%s' ${lib.escapeShellArg themeManifest} > "$THEME_DIR/manifest.json"
 
       if [ -f "$PREFS" ]; then
         tmp=$(mktemp)
