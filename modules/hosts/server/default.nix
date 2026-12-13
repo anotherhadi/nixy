@@ -32,7 +32,7 @@
       veille-vulnx
 
       # Programs
-      tui # shell, git, nvim, cybersecurity...
+      tui # shell, git, nvim, cli tools...
       git-signing # CHANGEME: Change the key or remove this line
 
       # Host-specific

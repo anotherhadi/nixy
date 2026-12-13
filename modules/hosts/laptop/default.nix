@@ -39,7 +39,8 @@
       gui # sway, desktop, helium, gui apps
 
       # Programs
-      tui # shell, git, nvim, cybersecurity...
+      tui # shell, git, nvim, cli tools...
+      cyber # offensive security toolbox
       git-signing # CHANGEME: Change the key or remove this line
       steam
 

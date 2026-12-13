@@ -37,13 +37,16 @@
       ilovetui
       dev
       claude-code
-      kimi-code
       nix-index
       signal-notify
-      cybersecurity
       nixy
       nvim
       elio
+    ];
+
+    # Offensive security toolbox, on hosts used for pentest / bug bounty
+    cyber.imports = [
+      cybersecurity
     ];
 
     # Self-hosted services behind Caddy, reachable through NetBird (modules/server)
@@ -82,7 +85,6 @@
       vlc
       pinta
       onlyoffice
-      thunar # Backup
       filen
     ];
   };

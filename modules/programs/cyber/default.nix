@@ -18,7 +18,6 @@
     imports = [
       aspects.hjem
       aspects.secrets
-      aspects.findings
       aspects.cheatmd
       aspects.sectui
     ];
