@@ -11,13 +11,12 @@
   inherit (config.flake.lib) mime;
   bookmarkList = import ./_bookmarks;
 
-  # Bookmark bar: general.nix + the YWH bookmarklet (loaded from the flake)
   barList =
     (import ./_bookmarks/general.nix)
     ++ [
       {
-        name = "YWH → Markdown";
-        url = lib.removeSuffix "\n" (builtins.readFile "${inputs.ywh-to-md-bookmarklet}/bookmarklet.txt");
+        name = "Bookmarklets";
+        bookmarks = import ./_bookmarks/bookmarklets.nix {inherit inputs lib;};
       }
     ];
 
@@ -27,15 +26,33 @@
     s = a: b: builtins.substring a b h;
   in "${s 0 8}-${s 8 4}-${s 12 4}-${s 16 4}-${s 20 12}";
 
-  barJson = builtins.toJSON (lib.imap0 (i: item: {
-      type = "url";
-      id = toString (9000 + i);
-      guid = mkGuid item.name;
-      inherit (item) name url;
-      date_added = "13300000000000000";
-      date_last_used = "0";
-    })
-    barList);
+  # Ids are base + index, with 100 slots per nesting level so they stay unique
+  toBar = base: step: items:
+    lib.imap0 (i: item: let
+      id = toString (base + i * step);
+    in
+      {
+        inherit id;
+        guid = mkGuid item.name;
+        inherit (item) name;
+        date_added = "13300000000000000";
+      }
+      // (
+        if item ? url
+        then {
+          type = "url";
+          inherit (item) url;
+          date_last_used = "0";
+        }
+        else {
+          type = "folder";
+          date_modified = "13300000000000000";
+          children = toBar (base + i * step + 1) (step / 100) item.bookmarks;
+        }
+      ))
+    items;
+
+  barJson = builtins.toJSON (toBar 9000 1000 barList);
 
   toChromium = items:
     map (item:
@@ -121,6 +138,7 @@
             .helium.browser.show_dynamic_new_tab_button = false |
             .helium.browser.rounded_frame               = false |
             .bookmark_bar.show_tab_groups               = false |
+            .omnibox.prevent_url_elisions               = true  |
             .extensions.settings[$id] = {
               "active_permissions": {"api": [], "explicit_host": [], "manifest_permissions": [], "scriptable_host": []},
               "creation_flags": 0,
