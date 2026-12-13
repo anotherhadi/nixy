@@ -1,5 +1,5 @@
 # Helium browser: wrapped package with a palette theme, policies (system side),
-# managed bookmarks and a local startpage (startpage.nix)
+# and managed bookmarks
 {
   aspects,
   inputs,
@@ -10,6 +10,32 @@
   inherit (config) theme;
   inherit (config.flake.lib) mime;
   bookmarkList = import ./_bookmarks;
+
+  # Bookmark bar: general.nix + the YWH bookmarklet (loaded from the flake)
+  barList =
+    (import ./_bookmarks/general.nix)
+    ++ [
+      {
+        name = "YWH → Markdown";
+        url = lib.removeSuffix "\n" (builtins.readFile "${inputs.ywh-to-md-bookmarklet}/bookmarklet.txt");
+      }
+    ];
+
+  # Deterministic UUID per bookmark (Chromium requires a guid)
+  mkGuid = name: let
+    h = builtins.hashString "md5" name;
+    s = a: b: builtins.substring a b h;
+  in "${s 0 8}-${s 8 4}-${s 12 4}-${s 16 4}-${s 20 12}";
+
+  barJson = builtins.toJSON (lib.imap0 (i: item: {
+      type = "url";
+      id = toString (9000 + i);
+      guid = mkGuid item.name;
+      inherit (item) name url;
+      date_added = "13300000000000000";
+      date_last_used = "0";
+    })
+    barList);
 
   toChromium = items:
     map (item:
@@ -66,6 +92,15 @@
 
     patchScript = pkgs.unstable.writeShellScript "helium-patch-prefs" ''
       PROFILE="$HOME/.config/net.imput.helium/Default"
+      BOOKMARKS="$PROFILE/Bookmarks"
+
+      # Bookmark bar content is declarative; the checksum is recomputed by the browser
+      if [ -f "$BOOKMARKS" ]; then
+        tmp=$(mktemp)
+        ${lib.getExe pkgs.unstable.jq} --argjson bar '${barJson}' \
+          'del(.checksum) | .roots.bookmark_bar.children = $bar' \
+          "$BOOKMARKS" > "$tmp" && mv "$tmp" "$BOOKMARKS"
+      fi
       THEME_DIR="$PROFILE/Extensions/${themeId}/1.0_0"
       PREFS="$PROFILE/Preferences"
 
@@ -166,13 +201,11 @@ in {
             DefaultSearchProviderSearchURL = "https://www.startpage.com/do/search?q={searchTerms}";
             DefaultSearchProviderSuggestURL = "https://www.startpage.com/do/suggest?q={searchTerms}";
 
-            NewTabPageLocation = "http://127.0.0.1:8888";
-            HomepageIsNewTabPage = false;
-            HomepageLocation = "http://127.0.0.1:8888";
+            NewTabPageLocation = "about:blank";
             ShowHomeButton = false;
-            RestoreOnStartup = 4;
+            RestoreOnStartup = 5; # new tab page (blank, omnibox focused)
 
-            BookmarkBarEnabled = false;
+            BookmarkBarEnabled = true;
             ManagedBookmarks = toChromium bookmarkList;
 
             ExtensionInstallForcelist = [

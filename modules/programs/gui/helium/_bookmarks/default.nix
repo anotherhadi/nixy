@@ -1,7 +1,6 @@
-# Bookmark tree shared by the startpage and the managed bookmarks policy
+# Managed bookmarks tree (general.nix lives in the bookmark bar instead)
 # Items are {name, url} or folders {name, icon?, bookmarks = [...]}
-(import ./general.nix)
-++ (import ./tools.nix)
+(import ./tools.nix)
 ++ (import ./entertainment.nix)
 ++ (import ./infosec.nix)
 ++ (import ./other.nix)
