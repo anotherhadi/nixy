@@ -24,6 +24,7 @@ in {
         };
         bubblewrap = {
           env.NIXOS_XDG_OPEN_USE_PORTAL = "1";
+          tmpfs = ["/tmp"];
           bind.ro = [
             (sloth.concat' sloth.runtimeDir "/elio/portal") # File chooser socket to the portal service
           ];
