@@ -1,5 +1,5 @@
 # MIME types by category, and a helper so each application declares what it opens:
-#   hjem: xdg.mime-apps = config.flake.lib.mime.defaultFor "kew.desktop" mime.types.audio;
+#   hjem: xdg.mime-apps = config.flake.lib.mime.defaultFor "org.videolan.VLC.desktop" mime.types.video;
 {lib, ...}: {
   flake.lib.mime = {
     types = {

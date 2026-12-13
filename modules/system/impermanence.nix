@@ -30,7 +30,7 @@
       ];
     };
 
-    # Home: programs add their own folders (~/Music in kew, .steam in steam...) with persist.*
+    # Home: programs add their own folders (~/Music in rmpc, .steam in steam...) with persist.*
     hjem.extraModules = [
       {
         persist = {

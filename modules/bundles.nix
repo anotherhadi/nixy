@@ -28,7 +28,7 @@
       chafa
       imagemagick
       opencode
-      kew
+      rmpc
       eilmeldung
       usbguard-tui
       myx

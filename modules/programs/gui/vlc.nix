@@ -50,7 +50,7 @@ in {
       in {
         packages = [vlc];
 
-        xdg.mime-apps = mime.defaultFor "org.videolan.VLC.desktop" mime.types.video;
+        xdg.mime-apps = mime.defaultFor "org.videolan.VLC.desktop" (mime.types.video ++ mime.types.audio);
       })
     ];
   };
