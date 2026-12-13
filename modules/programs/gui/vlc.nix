@@ -40,6 +40,7 @@ in {
               ];
               bind.rw = map (d: sloth.concat' sloth.homeDir "/${d}") [".config/vlc" ".local/share/vlc" ".cache/vlc"];
               sockets = {
+                x11 = true;
                 pipewire = true;
                 pulse = true;
               };

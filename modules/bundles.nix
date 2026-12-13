@@ -82,7 +82,7 @@
       # obsidian
       ticktick
       imv
-      vlc # TODO: fix vlc
+      vlc
       # pinta
       onlyoffice
       filen
