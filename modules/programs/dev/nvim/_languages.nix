@@ -40,9 +40,6 @@
         tailwindcss-language-server = {
           enable = true;
         };
-        vtsls = {
-          enable = true;
-        };
       };
       trouble.enable = true;
       lspSignature.enable = true;
@@ -92,14 +89,6 @@
       enableFormat = true;
       enableTreesitter = true;
 
-      python = {
-        enable = true;
-        lsp = {
-          enable = true;
-          servers = ["pyright"];
-        };
-      };
-      astro.enable = true;
       go.enable = true;
       markdown = {
         enable = true;
@@ -113,8 +102,7 @@
       };
       typescript = {
         enable = true;
-        # vtsls preset used instead: ts_ls here misses .tsx filetypes
-        lsp.servers = [];
+        lsp.enable = false; # No TypeScript LSP (syntax and formatting only)
       };
       css.enable = true;
       svelte.enable = true;
