@@ -28,6 +28,7 @@
       systemd-boot
       usbguard # Rules in ./_configuration.nix
       netbird
+      wooting
 
       # Desktop
       tuigreet
