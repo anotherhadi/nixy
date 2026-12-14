@@ -13,7 +13,7 @@ writeShellApplication {
     cmd=''${1:-}
     [[ $# -gt 0 ]] && shift
     if [[ -z $cmd ]]; then
-      cmd=$(printf '%s\n' "󰑓 rebuild" "󰐊 test" "󰚰 update" "󰘳 gc" "󰍜 cb" "󰘳 listgen" \
+      cmd=$(printf '%s\n' "󰑓 rebuild" "󰑓 rebuild (boot)" "󰐊 test" "󰚰 update" "󰘳 gc" "󰍜 cb" "󰘳 listgen" \
         | fzf | cut -d' ' -f2) || exit 0
     fi
 
@@ -21,6 +21,7 @@ writeShellApplication {
     case $cmd in
       # New files must be in the git index for the flake to see them
       rebuild) git add -A && nh os switch . "$@" ;;
+      boot) git add -A && nh os boot . "$@" ;;
       test) git add -A && nh os test . "$@" ;;
       update) nix flake update "$@" ;;
       gc) nh clean all "$@" ;;
