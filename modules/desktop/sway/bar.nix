@@ -59,6 +59,7 @@ in {
             volume:3) ${scripts.vol-mute}/bin/vol-mute ;;
             volume:4) ${scripts.vol-up}/bin/vol-up ;;
             volume:5) ${scripts.vol-down}/bin/vol-down ;;
+            ${lib.optionalString (scripts ? calendar) "clock:1) ${scripts.calendar} & ;;"}
             caffeine:1) ${scripts.caffeine-toggle}/bin/caffeine-toggle ;;
             netbird:1) ${settuings "netbird"} & ;;
             mic:1 | camera:1 | screen:1) ${scripts.term}/bin/term ${scripts.privacy-who}/bin/privacy-who & ;;

@@ -29,6 +29,7 @@
       imagemagick
       opencode
       rmpc
+      calcure
       eilmeldung
       usbguard-tui
       myx
