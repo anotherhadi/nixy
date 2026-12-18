@@ -159,11 +159,13 @@ in {
           };
         };
 
-        xdg.config.files."opencode/tui.json" = {
-          generator = json "tui.json";
+        xdg.config.files."opencode/cli.json" = {
+          generator = json "cli.json";
           value = {
-            "$schema" = "https://opencode.ai/tui.json";
-            theme = "nixy";
+            "$schema" = "https://opencode.ai/v2/cli.json";
+            theme.name = "nixy";
+            session.sidebar = "hide";
+            tabs.mode = "off";
           };
         };
 
