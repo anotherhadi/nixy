@@ -128,11 +128,11 @@ in {
           case "$(realpath -m "$OPENCODE_SANDBOX_DIR")/" in
             "$(realpath -m "$HOME/Cyber/programs")"/?*/) export OPENCODE_SKILLS_SRC="$HOME/Cyber/_skills" ;;
           esac
-          exec ${sandboxed}/bin/opencode "$@"
+          exec ${sandboxed}/bin/opencode --standalone "$@"
         '';
 
         opencode-unsafe = pkgs.writeShellScriptBin "opencode-unsafe" ''
-          exec ${pkgs.unstable.opencode}/bin/opencode "$@"
+          exec ${pkgs.unstable.opencode}/bin/opencode --standalone "$@"
         '';
       in {
         packages = [opencode opencode-unsafe];
