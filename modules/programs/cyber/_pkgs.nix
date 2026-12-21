@@ -21,6 +21,7 @@
   pkgs.unstable.jadx
   apkeep
   apktool
+  apkleaks
 
   # Hashes
   hashcat
