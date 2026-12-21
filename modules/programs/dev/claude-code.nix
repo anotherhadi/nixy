@@ -32,6 +32,7 @@ in {
                 (home "/Cyber/tools")
                 (home "/Cyber/wordlists")
                 (home "/Cyber/_skills")
+                [(sloth.envOr "CLAUDE_SKILLS_SRC" "/var/empty/no-skills") (sloth.concat' (sloth.env "CLAUDE_SANDBOX_DIR") "/.claude/skills")]
                 (home "/.config/git")
                 (home "/.local/share/spilltea/ca/mitmproxy-ca-cert.pem") # Proxy CA (public cert only, not the key), for the bugbounty .envrc
                 "/nix/var/nix/daemon-socket" # nix build/eval through the daemon (user isn't trusted)
@@ -59,6 +60,11 @@ in {
               ;;
           esac
           export CLAUDE_SANDBOX_DIR
+
+          unset CLAUDE_SKILLS_SRC
+          case "$(realpath -m "$CLAUDE_SANDBOX_DIR")/" in
+            "$(realpath -m "$HOME/Cyber/programs")"/?*/) export CLAUDE_SKILLS_SRC="$HOME/Cyber/_skills" ;;
+          esac
           exec ${sandboxed}/bin/claude "$@"
         '';
 

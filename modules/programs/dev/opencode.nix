@@ -92,6 +92,7 @@ in {
                 (home "/Cyber/tools")
                 (home "/Cyber/wordlists")
                 (home "/Cyber/_skills")
+                [(sloth.envOr "OPENCODE_SKILLS_SRC" "/var/empty/no-skills") (sloth.concat' (sloth.env "OPENCODE_SANDBOX_DIR") "/.claude/skills")]
                 (home "/.config/git")
                 "/nix/var/nix/daemon-socket" # nix build/eval through the daemon (user isn't trusted)
               ];
@@ -122,6 +123,11 @@ in {
               ;;
           esac
           export OPENCODE_SANDBOX_DIR
+
+          unset OPENCODE_SKILLS_SRC
+          case "$(realpath -m "$OPENCODE_SANDBOX_DIR")/" in
+            "$(realpath -m "$HOME/Cyber/programs")"/?*/) export OPENCODE_SKILLS_SRC="$HOME/Cyber/_skills" ;;
+          esac
           exec ${sandboxed}/bin/opencode "$@"
         '';
 
