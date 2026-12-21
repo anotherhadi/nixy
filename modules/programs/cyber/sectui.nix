@@ -33,13 +33,15 @@ in {
             xdg.config.files."spilltea/config.yaml".text = ''
               createProject: false
               history:
-                jsEndpoints: false # add the paths found in scripts, nothing is sent; row.source.eq:"js"
-              findings: # assets included
+                jsEndpoints: true # add the paths found in scripts, nothing is sent; row.source.eq:"js"
+              findings:
                 secrets: true # gitleaks rules
                 cookies: false # no Secure, no HttpOnly, SameSite=None
                 cors: false # credentials allowed for a specific origin
-                disclosure: false # stack traces, SQL errors, source maps, versions in headers
+                disclosure: true # stack traces, SQL errors, source maps, versions in headers
                 reflection: false # parameters found as is in an HTML response, with where
+              assets:
+                extensions: [png, jpg, jpeg, gif, webp, avif, ico, bmp, svg, css, map, woff, woff2, ttf, otf, eot, mp4, webm, mp3]
             '';
 
             xdg.config.files."foam/config.yaml".text = ''
