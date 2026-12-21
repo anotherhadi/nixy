@@ -20,6 +20,7 @@
             yq-go
             nix-prefetch-github
             rsync
+            just
           ]);
 
         environment.sessionVariables = {
